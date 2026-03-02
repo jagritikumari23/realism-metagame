@@ -1,16 +1,3 @@
-# Large media files (use GitHub LFS or external hosting)
-*.mp4
-*.webm
-*.mov
-*.avi
-*.mkv
-
-# Large images
-img/gallery-4.webp
-img/stones.png
-img/thumbnail.png
-img/about.webp
-
 # Dependencies
 node_modules/
 npm-debug.log*
