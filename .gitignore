@@ -1,3 +1,10 @@
+# Large media files (use GitHub LFS or external hosting)
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+
 # Dependencies
 node_modules/
 npm-debug.log*
