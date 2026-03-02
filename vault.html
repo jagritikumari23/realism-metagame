@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault – REALISM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="vault-header">
+    <a href="index.html" class="back-link"><i class="bx bx-arrow-back"></i> Back to Portal</a>
+    <h1>🪙 REALISM VAULT</h1>
+  </header>
+
+  <main class="vault-container">
+    <!-- Wallet Connect -->
+    <section class="wallet-connect">
+      <button id="connect-wallet" class="connect-btn">🔗 Connect Wallet</button>
+      <p id="wallet-address" class="wallet-display">Not Connected</p>
+      <p id="real-balance">Balance: 0 $REAL</p>
+    </section>
+
+    <!-- NFT Inventory -->
+    <section id="vault" class="vault-section">
+      <h2>Your NFT Inventory</h2>
+      <div class="nft-grid" id="nft-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© Nova 2025 Realism — All rights reserved.</p>
+  </footer>
+
+  <!-- Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.min.js"></script>
+  <script src="vault.js"></script>
+</body>
+</html>

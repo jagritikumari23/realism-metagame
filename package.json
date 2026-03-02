@@ -1,0 +1,16 @@
+{
+  "name": "ai---copy",
+  "version": "1.0.0",
+  "description": "<a href=\"https://youtu.be/ukMPKm3cLns?si=4My0MgQvuzVTkHGN\" target=\"_blank\">   <img src=\"./img/thumbnail.png\" alt=\"Thumbnail\"/> </a>",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.181.0"
+  }
+}

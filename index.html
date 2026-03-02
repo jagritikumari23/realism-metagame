@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REALISM — The Metagame Layer</title>
+
+  <!-- 🌐 Styles & Fonts -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- ===================================================== -->
+    <!-- 🎬 1. ENTRY SCREEN / CINEMATIC INTRO -->
+    <!-- ===================================================== -->
+    <section id="entry-screen" class="entry-screen">
+      <div class="loading-text">Loading the Metagame Layer...</div>
+      <h1 class="logo-glitch" data-text="REALISM">REALISM</h1>
+      <button id="enter-btn" class="enter-btn">Enter Portal</button>
+      <div class="sound-toggle" id="sound-toggle">🔇</div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 🌀 2. 3D NEXUS LOBBY (Three.js Portal Room) -->
+    <!-- ===================================================== -->
+    <section id="nexus-lobby" class="nexus-lobby hidden">
+      <canvas id="lobbyCanvas"></canvas>
+      <button id="enter-metaverse" class="enter-btn">Enter the Metagame</button>
+    </section>
+
+    <!-- Transition Overlay -->
+    <div id="portal-transition" class="portal-transition"></div>
+
+    <!-- ===================================================== -->
+    <!-- 🧭 3. HEADER / NAVIGATION -->
+    <!-- ===================================================== -->
+    <header>
+      <div class="head-left">
+        <img src="logo.png" alt="Logo" />
+        <button>Products</button>
+      </div>
+      <div class="head-right">
+        <nav>
+          <a href="#nexus">NEXUS</a>
+          <a href="vault.html">VAULT</a>
+          <a href="#about">ABOUT</a>
+          <a href="#services">SERVICES</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- 🌠 4. HERO SECTION / MAIN LANDING -->
+    <!-- ===================================================== -->
+    <section class="hero-section autoBlur">
+      <div class="hero-vid">
+        <video class="hero-video" autoplay muted loop playsinline>
+          <source src="./videos/hero-1.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Particles Background -->
+        <div id="particles-js"></div>
+
+        <!-- Hero Info -->
+        <div class="hero-info">
+          <h1 class="glitch" data-text="REDEFINE">REDEFINE</h1>
+          <p>Enter the Metagame Layer. Unleash the Play Economy.</p>
+
+          <div class="hero-buttons">
+            <button class="watch-btn">🎬 Watch Trailer</button>
+            <button class="nexus-btn">🚪 Enter the Nexus</button>
+          </div>
+        </div>
+
+        <h1 class="gaming-text">Gaming</h1>
+        <button class="next-btn">NEXT</button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 🔗 5. WEB3 WALLET CONNECT & BALANCE -->
+    <!-- ===================================================== -->
+    <section class="wallet-section">
+      <button id="connect-wallet" class="connect-btn">🔗 Connect Wallet</button>
+      <p id="wallet-address" class="wallet-display">Not Connected</p>
+      <p id="real-balance">Balance: 0 $REAL</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 🧙‍♂️ 6. AVATAR CREATION MODAL -->
+    <!-- ===================================================== -->
+    <div id="avatar-modal" class="trailer-modal">
+      <div class="modal-content">
+        <span id="close-avatar">&times;</span>
+        <h2>Create Your Avatar</h2>
+        <input type="text" id="avatar-name" placeholder="Enter your name" />
+        <select id="avatar-class">
+          <option>Warrior</option>
+          <option>Hacker</option>
+          <option>Seer</option>
+        </select>
+        <button id="save-avatar">Save Avatar</button>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 🎞️ 7. TRAILER MODAL -->
+    <!-- ===================================================== -->
+    <div id="trailer-modal" class="trailer-modal">
+      <div class="modal-content">
+        <span id="close-modal">&times;</span>
+        <iframe
+          id="trailer-video"
+          src=""
+          frameborder="0"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 💎 8. VAULT / NFT INVENTORY -->
+    <!-- ===================================================== -->
+    <section id="vault" class="vault-section">
+      <h2>Your REALISM Inventory</h2>
+      <div class="nft-grid" id="nft-grid"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 🌌 9. ABOUT / LORE SECTION -->
+    <!-- ===================================================== -->
+    <section id="about" class="about-section">
+      <!-- Ambient Particle Overlay -->
+      <div class="ambient-particles" id="ambient-particles"></div>
+
+      <!-- Section Header -->
+      <div class="about-header">
+        <p>Welcome to Realism</p>
+        <h1>DISCOVER THE WORLD'S LARGEST SHARED ADVENTURE</h1>
+      </div>
+
+      <!-- Split Content -->
+      <div class="about-content">
+        <!-- Left: Lore -->
+        <div class="about-text">
+          <h2>About Realism</h2>
+          <p class="lore-intro">The Metagame Layer Begins</p>
+
+          <p>
+            In a world where <span class="highlight">digital and physical realities converge</span>,
+            Realism emerges as the ultimate play economy. No longer are your gaming achievements isolated —
+            every quest, every victory, every moment becomes part of a unified metaverse.
+          </p>
+
+          <p>
+            We are building the <span class="highlight">Game of Games</span>, where players from countless
+            platforms unite under one banner. Your life transforms into an epic MMORPG, where every action has meaning.
+          </p>
+
+          <p>
+            Welcome to the <span class="highlight">Metagame Layer</span> — where legends are born, economies thrive,
+            and the future of gaming is written by you.
+          </p>
+
+          <!-- Stats -->
+          <div class="lore-stats">
+            <div class="stat-box"><h3>∞</h3><p>Connected Games</p></div>
+            <div class="stat-box"><h3>$REAL</h3><p>Native Token</p></div>
+            <div class="stat-box"><h3>2025</h3><p>Era Begins</p></div>
+          </div>
+        </div>
+
+        <!-- Right: Hologram Image -->
+        <div class="about-image-container" id="about-image-container">
+          <div class="hologram-wrapper">
+            <div class="hologram-image" id="hologram-image">
+              <img src="img/about.webp" alt="Realism Hologram" />
+            </div>
+          </div>
+          <img class="stone-decoration" src="img/stones.png" alt="stones" />
+        </div>
+      </div>
+
+      <!-- Floating Collectibles -->
+      <img src="img/rune1.png" class="rune" id="rune1" alt="Rune 1" />
+      <img src="img/rune2.png" class="rune" id="rune2" alt="Rune 2" />
+      <img src="img/rune3.png" class="rune" id="rune3" alt="Rune 3" />
+
+      <!-- Leaderboard -->
+      <section id="leaderboard" class="leaderboard-section">
+        <h2>Top Metagamers</h2>
+        <ul id="leaderboard-list"></ul>
+      </section>
+
+      <!-- Footer Message -->
+      <div class="about-footer">
+        <h4>Game of Games begins — your life, now an epic MMORPG</h4>
+        <h5>
+          Realism unites every player from countless games and platforms into a unified play economy.
+        </h5>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 🛠️ 10. SERVICES / METAGAME FEATURES -->
+    <!-- ===================================================== -->
+    <section id="services" class="info-section">
+      <h3>Into the Metagame Layer</h3>
+      <p>
+        A cross-platform metagame app, turning your activities across Web3 games into a rewarding adventure.
+      </p>
+
+      <div class="info-cards">
+        <div class="card autoDisplay">
+          <h1>RADIANT</h1>
+          <p>Earn $REAL by playing any game in the metagame layer.</p>
+          <video src="videos/feature-1.mp4" autoplay loop muted playsinline></video>
+          <button>COMING SOON</button>
+        </div>
+
+        <div class="card autoDisplay">
+          <h1>ZIGMA</h1>
+          <p>Connect with players worldwide in an immersive gaming experience.</p>
+          <video src="videos/feature-2.mp4" autoplay loop muted playsinline></video>
+          <button>COMING SOON</button>
+        </div>
+
+        <div class="card autoDisplay">
+          <h1>VAULT</h1>
+          <p>Secure your digital assets in our blockchain-powered vault system.</p>
+          <video src="videos/feature-3.mp4" autoplay loop muted playsinline></video>
+          <button>COMING SOON</button>
+        </div>
+
+        <div class="card autoDisplay">
+          <h1>QUEST</h1>
+          <p>Complete challenges and unlock exclusive rewards in the metaverse.</p>
+          <video src="videos/feature-4.mp4" autoplay loop muted playsinline></video>
+          <button>COMING SOON</button>
+        </div>
+
+        <div class="card autoDisplay">
+          <video src="videos/feature-5.mp4" autoplay loop muted playsinline></video>
+        </div>
+
+        <div class="card autoDisplay">
+          <h1>MORE COMING SOON</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 💬 11. CONTACT SECTION -->
+    <!-- ===================================================== -->
+    <section id="contact" class="contact-section">
+      <p>Join Realism</p>
+      <div class="autoBlur">
+        <h1>LET'S BUILD THE NEW ERA OF GAMING TOGETHER</h1>
+      </div>
+
+      <button>CONTACT US</button>
+
+      <!-- Character Illustrations -->
+      <img class="img1" src="img/swordman.webp" alt="contact-img" />
+      <img class="img2" src="img/contact-1.webp" alt="contact-img" />
+      <img class="img3" src="img/contact-2.webp" alt="contact-img" />
+    </section>
+
+    <!-- ===================================================== -->
+
+    <!-- 🤖 AI NPC Chatbot Interface -->
+<section id="ai-npc" class="npc-chat">
+  <div class="npc-avatar">
+    <img src="img/nova-avatar.png" alt="NOVA the Nexus Guardian">
+  </div>
+  <div class="npc-dialogue">
+    <div id="chat-log" class="chat-log">
+      <p><b>NOVA:</b> Greetings, traveler. I am the Nexus Guardian. Ask me anything about the Metagame.</p>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="player-input" placeholder="Ask NOVA..." />
+      <button id="send-msg">Send</button>
+    </div>
+  </div>
+</section>
+
+    <!-- 🧙‍♂️ AI-GENERATED LORE / QUESTS -->
+
+<section id="ai-lore">
+  <h2>Your Personalized Quest</h2>
+  <div id="dynamic-lore"></div>
+</section>
+
+
+
+    <!-- ===================================================== -->
+    <!-- ⚡ 12. FOOTER -->
+    <!-- ===================================================== -->
+    <footer class="footer">
+      <p>©Nova 2025 Realism. All rights reserved.</p>
+      <ul>
+        <li><a href="#"><i class="bx bxl-youtube"></i></a></li>
+        <li><a href="#"><i class="bx bxl-twitter"></i></a></li>
+        <li><a href="#"><i class="bx bxl-github"></i></a></li>
+        <li><a href="#"><i class="bx bxl-linkedin"></i></a></li>
+      </ul>
+      <p>Privacy Policy</p>
+    </footer>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 📜 SCRIPTS -->
+  <!-- ===================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/sentiment@5.0.2/build/sentiment.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
+
+

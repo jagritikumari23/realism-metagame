@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.min.js"></script>
+</head>
+<body>
+    <h1>MetaMask Test</h1>
+    <button onclick="testWallet()">Test Connection</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testWallet() {
+            const result = document.getElementById('result');
+            
+            if (!window.ethereum) {
+                result.innerHTML = "❌ MetaMask not installed";
+                return;
+            }
+            
+            try {
+                const provider = new ethers.BrowserProvider(window.ethereum);
+                await provider.send("eth_requestAccounts", []);
+                const signer = await provider.getSigner();
+                const address = await signer.getAddress();
+                
+                result.innerHTML = `✅ Connected: ${address.slice(0,6)}...${address.slice(-4)}`;
+            } catch (error) {
+                result.innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
