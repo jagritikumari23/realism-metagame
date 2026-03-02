@@ -5,6 +5,12 @@
 *.avi
 *.mkv
 
+# Large images
+img/gallery-4.webp
+img/stones.png
+img/thumbnail.png
+img/about.webp
+
 # Dependencies
 node_modules/
 npm-debug.log*
